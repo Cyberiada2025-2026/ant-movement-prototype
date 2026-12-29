@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://q5xpuhyw6tef"]
+
+[ext_resource type="PackedScene" uid="uid://ivjpfed5o73f" path="res://scenes/main/broken_topology.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://by5hrtc0dakj4" path="res://characters/player/player.tscn" id="2_0xm2m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h2yge"]
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_h2yge")
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+
+[node name="Main" type="Node3D" unique_id=336112371]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1757255293]
+transform = Transform3D(0.9999659, 9.358356e-11, 0.00825944, -0.0030029793, 0.9315624, 0.36356908, -0.007694184, -0.36358148, 0.93153065, -0.47575092, 6.3908463, 8.395792)
+
+[node name="broken_topology" parent="." unique_id=1304767659 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(0.055281177, 0, -0.99847084, 0, 1, 0, 0.99847084, 0, 0.055281177, 0, -0.111757874, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1391086733]
+environment = SubResource("Environment_ig7tw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=262501692]
+transform = Transform3D(0.21169472, -0.8560586, 0.47153908, 0, 0.48247394, 0.87591034, -0.9773359, -0.1854256, 0.102137186, 0, 0, 0)
+
+[node name="Player" parent="." unique_id=790824303 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5140605, 0.40904036, -0.19210532)
